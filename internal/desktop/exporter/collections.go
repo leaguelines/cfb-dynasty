@@ -99,6 +99,7 @@ var Registry = []Collection{
 	conferenceChampionsCollection,
 	recordBookCollection,
 	schoolGradesCollection,
+	teamFinancesCollection,
 	pipelineInfluenceCollection,
 	rivalriesCollection,
 	positionChangesCollection,

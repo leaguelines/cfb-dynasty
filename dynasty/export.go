@@ -122,6 +122,7 @@ type TeamExport struct {
 	RemainingProgramPoints     *int `json:"remainingProgramPoints,omitempty"`
 	RecruitProgramPointsSpent  *int `json:"recruitProgramPointsSpent,omitempty"`
 	ScoutingPoints             *int `json:"scoutingPoints,omitempty"`
+	Finances                   *TeamFinancesExport `json:"finances,omitempty"`
 	RecruitingBoard            *TeamRecruitingBoardExport `json:"recruitingBoard,omitempty"`
 	RecruitingClass            *TeamRecruitingClassExport `json:"recruitingClass,omitempty"`
 }

@@ -59,7 +59,7 @@ func (f *File) buildTeamExports() ([]TeamExport, error) {
 		setOptionalPositiveInt(record, "TEAM_RATINGDEF", &export.DefensiveRating)
 		setOptionalPositiveInt(record, "TEAM_RATINGOVR", &export.OverallRating)
 		export.PrestigeRank = sensibleRank(record, "PrestigeRank")
-		setOptionalPositiveInt(record, "TeamPrestige", &export.TeamPrestige)
+		setOptionalInt(record, "TeamPrestige", &export.TeamPrestige) // 0 is a real tier (0★)
 
 		export.OffensiveScheme = normalizeEnum(stringField(record, "CurrentOffensiveScheme"))
 		export.DefensiveScheme = normalizeEnum(stringField(record, "CurrentDefensiveScheme"))
@@ -88,6 +88,7 @@ func (f *File) buildTeamExports() ([]TeamExport, error) {
 		setOptionalPositiveInt(record, "RemainingProgramPoints", &export.RemainingProgramPoints)
 		setOptionalPositiveInt(record, "RecruitProgramPointsSpent", &export.RecruitProgramPointsSpent)
 		setOptionalPositiveInt(record, "ScoutingPoints", &export.ScoutingPoints)
+		export.Finances = f.teamFinancesFromRecord(record)
 		export.RecruitingBoard = teamRecruitingBoardFromRecord(record, f)
 		export.RecruitingClass = recruitingClassExportForTeam(f, record, classIdx)
 		export.StaffIDs = teamStaffIDsFromRecord(record)

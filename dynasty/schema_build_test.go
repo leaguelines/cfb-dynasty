@@ -3,6 +3,7 @@ package dynasty
 import (
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 )
 
@@ -110,10 +111,21 @@ func TestResolveSchemaSourcePicksNewestRevision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Prefer highest dataRevisionVersion (patch 3 when present).
-	want := "2"
-	if _, err := os.Stat(filepath.Join(src, "3")); err == nil {
-		want = "3"
+	// Prefer the highest numbered patch directory that holds an FTX tree.
+	want := ""
+	best := -1
+	entries, err := os.ReadDir(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		n, convErr := strconv.Atoi(e.Name())
+		if convErr != nil || !e.IsDir() || !hasFTXTree(filepath.Join(src, e.Name())) {
+			continue
+		}
+		if n > best {
+			best, want = n, e.Name()
+		}
 	}
 	if filepath.Base(got) != want {
 		t.Fatalf("picked %q, want %s", got, want)
@@ -166,4 +178,3 @@ func TestBuildSchemaBundlePatch3UsesFranchiseVersions(t *testing.T) {
 		t.Fatal(err)
 	}
 }
-

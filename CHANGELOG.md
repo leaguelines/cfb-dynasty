@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.4.0] - 2026-12-08
+
+### Added
+
+- Team finances (program points / Dynasty Points) on team exports under `finances`: budget, remaining, rollover; income by source (brand exposure, conference prestige, program traditions, stadium atmosphere, coach contract goals); spending on facilities, staff, recruiting and NIL; facilities level, renewal reserve and upgrade state; program-points letter grades; active team-upgrade effects. Values are a snapshot of the save at export time.
+- **Team Finances** collection (`teamFinances`) in the desktop GUI, with one CSV row per school including prestige stars.
+- Skill group current levels on player exports.
+- Heisman tier display in the GUI exporter.
+
+### Changed
+
+- `teamPrestige` is now exported when it is 0 (a real 0★ tier) instead of being omitted.
+- Updated recruiting influence gain.
+- Gameplay reverse-engineering docs moved to the sibling `cfb27-re` repo; tuning tests skip when FTC data is missing.
+
+### Fixed
+
+- Skill group unlock number display and export.
+
 ## [v0.3.0] - 2026-07-20
 
 ### Added
